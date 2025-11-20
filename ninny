@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Web Profile</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f4f4;
+    }
+    header {
+      background: #24292e;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    .container {
+      width: 90%;
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      margin-top: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    img {
+      width: 120px;
+      border-radius: 50%;
+      margin-top: 10px;
+    }
+    h2 {
+      border-bottom: 2px solid #ddd;
+      padding-bottom: 5px;
+    }
+    .repo {
+      background: #fafafa;
+      padding: 10px;
+      margin: 10px 0;
+      border-left: 4px solid #24292e;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Your Name Here</h1>
+    <p>A short bio goes here. Example: "https://github.com/paulanaval86-netizen/Web-profile.git"</p>
+    <img src="" alt="Profile Image (optional)" />
+  </header>
+
+  <div class="container">
+    <h2>Social Links</h2>
+    <p>
+      <a href="https://github.com/YOUR_GITHUB_USERNAME" target="_blank">GitHub Profile</a>
+      <br>
+      <a href="#">Other Social Media</a>
+    </p>
+
+    <h2>Projects / Interests</h2>
+    <p>Write something about your projects, hobbies, or interests here.</p>
+
+    <h2>My GitHub Repositories (Loaded with fetch)</h2>
+    <div id="repo-list">Loading...</div>
+  </div>
+
+  <script>
+    const username = "YOUR_GITHUB_USERNAME"; // change this
+
+    fetch(`https://api.github.com/users/${username}/repos`)
+      .then(response => response.json())
+      .then(data => {
+        const repoList = document.getElementById("repo-list");
+        repoList.innerHTML = "";
+
+        data.forEach(repo => {
+          const div = document.createElement("div");
+          div.className = "repo";
+          div.innerHTML = `
+            <strong>${repo.name}</strong><br>
+            ${repo.description || "No description"}<br>
+            <a href="${repo.html_url}" target="_blank">View Repository</a>
+          `;
+          repoList.appendChild(div);
+        });
+      })
+      .catch(error => {
+        document.getElementById("repo-list").innerText = "Error loading repos.";
+      });
+  </script>
+</body>
+</html>
